@@ -502,14 +502,11 @@ async function renderFashionLive() {
 
 
     const matches = feed.items.filter(item => {
-      const searchableText = item.title.toLowerCase();
+  const searchableText = item.title.toLowerCase();
 
-     return keywords.some(word => {
-  const pattern = new RegExp(
-    `\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`,
-    'i'
+  return keywords.some(word =>
+    searchableText.split(/\s+/).includes(word.toLowerCase())
   );
-  return pattern.test(searchableText);
 });
   
 
