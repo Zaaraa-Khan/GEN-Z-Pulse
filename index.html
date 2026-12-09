@@ -403,7 +403,81 @@ svg text{font:12px 'DM Sans';fill:var(--soft)}
   }
 }
 
+/* GOOGLE TRENDS — POLISHED LIVE CARDS */
 
+.lg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.lc {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  border-radius: 25px;
+  background: linear-gradient(145deg,
+    rgba(255,255,255,.92),
+    rgba(246,240,255,.82),
+    rgba(255,240,247,.82)
+  );
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 10px 28px rgba(120,90,160,.08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.lc:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(120,90,160,.16);
+}
+
+.lc h3 {
+  font: 600 22px/1.3 'Fraunces', serif;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.lc small {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+
+.tr {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #e5f7ef;
+  color: #367e65;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lc a {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(130,110,160,.12);
+  color: #8065bd;
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.lc a:hover {
+  color: #a45caa;
+  text-decoration: underline;
+}
+
+@media(max-width:650px) {
+  .lg {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
