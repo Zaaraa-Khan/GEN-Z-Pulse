@@ -576,6 +576,7 @@ async function renderFashionLive() {
           The live feed is connected, but no matching topics
           are currently available. Try refreshing later.
         </p>`;
+      await appendFashionNews(box);
       return;
     }
 
