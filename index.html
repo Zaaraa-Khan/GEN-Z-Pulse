@@ -433,9 +433,16 @@ function showTMDB(items) {
 
 /* ============ LIVE FASHION TRENDS ============ */
 
+
 async function renderFashionLive() {
   const box = $('#xb');
   const geo = st.r ? 'US' : 'IN';
+
+  const badge = $('#explore .demo');
+  if (badge) {
+    badge.className = 'badge ok';
+    badge.textContent = 'LIVE DATA';
+  }
 
   $('#xs').textContent =
     'Real Google Trends searches related to fashion and beauty.';
@@ -458,22 +465,33 @@ async function renderFashionLive() {
       'fashion', 'outfit', 'style', 'clothing', 'dress',
       'beauty', 'makeup', 'skincare', 'skin care',
       'sneaker', 'shoes', 'jewellery', 'jewelry',
-      'hairstyle', 'nails', 'lipstick', 'cosmetic',
-      'streetwear', 'aesthetic', 'accessories', 'bag'
+      'hairstyle', 'hair', 'nails', 'lipstick', 'cosmetic',
+      'streetwear', 'aesthetic', 'accessories', 'bag',
+      'saree', 'lehenga', 'kurta', 'ethnic wear',
+      'bridal', 'wedding dress', 'runway', 'model',
+      'designer', 'shopping', 'luxury', 'perfume',
+      'nail art', 'salon', 'fashion week', 'met gala',
+      'zara', 'h&m', 'nike', 'adidas', 'nykaa',
+      'sephora', 'uniqlo', 'myntra'
     ];
 
-    const matches = feed.items.filter(item =>
-      keywords.some(word =>
-        item.title.toLowerCase().includes(word)
-      )
-    );
+    const matches = feed.items.filter(item => {
+      const searchableText = [
+        item.title,
+        ...(item.news || []).map(n => n.title || '')
+      ].join(' ').toLowerCase();
+
+      return keywords.some(word => searchableText.includes(word));
+    });
 
     if (!matches.length) {
       box.innerHTML = `
         <p class="sub">
-          No fashion-related searches were found in the
-          current Google Trends feed for ${geo === 'IN' ? 'India' : 'the United States'}.
-          Refresh later to check again.
+          No fashion or beauty-related searches were found
+          in the current Google Trends feed for
+          ${geo === 'IN' ? 'India' : 'the United States'}.
+          The live feed is connected, but no matching topics
+          are currently available. Try refreshing later.
         </p>`;
       return;
     }
@@ -492,12 +510,21 @@ async function renderFashionLive() {
               <p>${item.pubDate
                 ? new Date(item.pubDate).toLocaleDateString()
                 : 'Date unavailable'}</p>
+              ${(item.news || []).slice(0, 2).map(n => `
+                <p>
+                  <a href="${esc(safeUrl(n.url))}"
+                     target="_blank"
+                     rel="noopener noreferrer">
+                    ${esc(n.title)}
+                  </a>
+                </p>
+              `).join('')}
             </div>
           </article>
         `).join('')}
       </div>
       <p class="src">
-        Source: Google Trends RSS · Real trending searches ·
+        Source: Google Trends RSS ·
         ${geo === 'IN' ? 'India' : 'United States'}.
       </p>`;
   } catch (error) {
