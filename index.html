@@ -131,6 +131,84 @@ svg text{font:12px 'DM Sans';fill:var(--soft)}
 @media(max-width:520px) {
   .yt-grid { grid-template-columns: 1fr; }
 }
+    
+/* TMDB ENTERTAINMENT CARDS */
+
+.tmdb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.tmdb-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(255,255,255,.8);
+  box-shadow: 0 8px 24px rgba(100,75,140,.08);
+  transition: .3s ease;
+}
+
+.tmdb-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(100,75,140,.15);
+}
+
+.tmdb-card img,
+.tmdb-no-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.tmdb-no-poster {
+  display: grid;
+  place-items: center;
+  background: #eee5fa;
+  color: #76658d;
+}
+
+.tmdb-info {
+  padding: 14px;
+}
+
+.tmdb-type {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #9878b8;
+  font-weight: 700;
+}
+
+.tmdb-info h3 {
+  font: 600 17px/1.3 'Fraunces', serif;
+  margin: 8px 0;
+}
+
+.tmdb-info p {
+  font-size: 12px;
+  color: var(--soft);
+  margin: 5px 0;
+}
+
+.tmdb-overview {
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media(max-width:900px) {
+  .tmdb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media(max-width:600px) {
+  .tmdb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 </style>
 </head>
 <body>
