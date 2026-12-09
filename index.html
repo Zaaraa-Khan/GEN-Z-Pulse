@@ -321,6 +321,88 @@ svg text{font:12px 'DM Sans';fill:var(--soft)}
   }
 }
 
+/* FASHION EDITORIAL NEWS CARDS */
+
+.tmdb-grid:has(.fashion-news-card) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fashion-news-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 25px;
+  padding: 26px;
+  background: linear-gradient(140deg,
+    rgba(255,255,255,.92),
+    rgba(255,239,247,.82),
+    rgba(240,235,255,.85)
+  );
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 10px 30px rgba(130,90,150,.08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.fashion-news-card::before {
+  content: "✳";
+  position: absolute;
+  right: 18px;
+  top: 10px;
+  font-size: 42px;
+  color: rgba(174,139,207,.17);
+}
+
+.fashion-news-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(130,90,150,.15);
+}
+
+.fashion-news-card .tmdb-info {
+  padding: 0;
+}
+
+.fashion-news-card .tmdb-type {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: rgba(224,204,247,.45);
+  color: #8565aa;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.fashion-news-card h3 {
+  font: 600 20px/1.4 'Fraunces', serif;
+  margin: 17px 0 13px;
+  max-width: 95%;
+}
+
+.fashion-news-card p {
+  font-size: 12px;
+  color: var(--soft);
+  margin: 7px 0;
+}
+
+.fashion-news-card a {
+  display: inline-block;
+  margin-top: 13px;
+  color: #8565bd;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fashion-news-card a:hover {
+  text-decoration: underline;
+}
+
+@media(max-width:600px) {
+  .tmdb-grid:has(.fashion-news-card) {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 </style>
 </head>
@@ -711,7 +793,7 @@ async function renderFashionLive() {
     box.innerHTML = `
       <div class="tmdb-grid">
         ${matches.map(item => `
-          <article class="tmdb-card">
+         <article class="fashion-news-card">
             <div class="tmdb-info">
               <span class="tmdb-type">LIVE SEARCH TREND</span>
               <h3>${esc(item.title)}</h3>
