@@ -462,17 +462,44 @@ async function renderFashionLive() {
     }
 
     const keywords = [
-      'fashion', 'outfit', 'style', 'clothing', 'dress',
-      'beauty', 'makeup', 'skincare', 'skin care',
-      'sneaker', 'shoes', 'jewellery', 'jewelry',
-      'hairstyle', 'hair', 'nails', 'lipstick', 'cosmetic',
-      'streetwear', 'aesthetic', 'accessories', 'bag',
-      'saree', 'lehenga', 'kurta', 'ethnic wear',
-      'bridal', 'wedding dress', 'runway', 'model',
-      'designer', 'shopping', 'luxury', 'perfume',
-      'nail art', 'salon', 'fashion week', 'met gala',
-      'zara', 'h&m', 'nike', 'adidas', 'nykaa',
-      'sephora', 'uniqlo', 'myntra'
+     const keywords = [
+  // Fashion and clothing
+  'fashion', 'outfit', 'style', 'clothing', 'dress',
+  'streetwear', 'aesthetic', 'accessories', 'shopping',
+  'runway', 'designer', 'fashion week', 'met gala',
+  'collection', 'couture', 'trends', 'lookbook',
+
+  // Indian fashion
+  'saree', 'lehenga', 'kurta', 'ethnic wear',
+  'bridal', 'wedding dress', 'salwar', 'anarkali',
+  'suit', 'indo western', 'traditional wear',
+  'mangalsutra', 'jhumka', 'bangles',
+
+  // Beauty and skincare
+  'beauty', 'makeup', 'skincare', 'skin care',
+  'lipstick', 'cosmetic', 'foundation', 'serum',
+  'sunscreen', 'moisturizer', 'beauty routine',
+  'nail art', 'nails', 'perfume', 'salon',
+
+  // Hair and personal style
+  'hairstyle', 'hair', 'haircare', 'hair care',
+  'haircut', 'curly hair', 'nail polish',
+
+  // Footwear and accessories
+  'sneaker', 'shoes', 'heels', 'handbag',
+  'jewellery', 'jewelry', 'watch', 'sunglasses',
+
+  // Brands
+  'zara', 'h&m', 'nike', 'adidas', 'nykaa',
+  'sephora', 'uniqlo', 'myntra', 'hm', 'gucci',
+  'prada', 'dior', 'chanel', 'louis vuitton',
+  'rare beauty', 'fenty beauty',
+
+  // Fashion culture
+  'celebrity style', 'celebrity fashion',
+  'fashion influencer', 'beauty influencer',
+  'model', 'fashion designer', 'styling'
+];
     ];
 
     const matches = feed.items.filter(item => {
