@@ -431,6 +431,81 @@ function showTMDB(items) {
   `;
 }
 
+/* ============ LIVE FASHION TRENDS ============ */
+
+async function renderFashionLive() {
+  const box = $('#xb');
+  const geo = st.r ? 'US' : 'IN';
+
+  $('#xs').textContent =
+    'Real Google Trends searches related to fashion and beauty.';
+
+  H($('#mets'), '');
+
+  box.innerHTML =
+    '<p class="sub">Finding live fashion and beauty trends…</p>';
+
+  try {
+    await Live.load(geo);
+
+    const feed = Live.s[geo];
+
+    if (!feed || !feed.items) {
+      throw new Error('Google Trends data is unavailable.');
+    }
+
+    const keywords = [
+      'fashion', 'outfit', 'style', 'clothing', 'dress',
+      'beauty', 'makeup', 'skincare', 'skin care',
+      'sneaker', 'shoes', 'jewellery', 'jewelry',
+      'hairstyle', 'nails', 'lipstick', 'cosmetic',
+      'streetwear', 'aesthetic', 'accessories', 'bag'
+    ];
+
+    const matches = feed.items.filter(item =>
+      keywords.some(word =>
+        item.title.toLowerCase().includes(word)
+      )
+    );
+
+    if (!matches.length) {
+      box.innerHTML = `
+        <p class="sub">
+          No fashion-related searches were found in the
+          current Google Trends feed for ${geo === 'IN' ? 'India' : 'the United States'}.
+          Refresh later to check again.
+        </p>`;
+      return;
+    }
+
+    box.innerHTML = `
+      <div class="tmdb-grid">
+        ${matches.map(item => `
+          <article class="tmdb-card">
+            <div class="tmdb-info">
+              <span class="tmdb-type">LIVE SEARCH TREND</span>
+              <h3>${esc(item.title)}</h3>
+              <p>${esc(item.country || geo)}</p>
+              <p>${item.traffic
+                ? esc(item.traffic) + ' approximate searches'
+                : 'Traffic estimate unavailable'}</p>
+              <p>${item.pubDate
+                ? new Date(item.pubDate).toLocaleDateString()
+                : 'Date unavailable'}</p>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+      <p class="src">
+        Source: Google Trends RSS · Real trending searches ·
+        ${geo === 'IN' ? 'India' : 'United States'}.
+      </p>`;
+  } catch (error) {
+    box.innerHTML =
+      '<p class="sub">' + esc(error.message) + '</p>';
+  }
+}
+
   function renderExplore(){renderTabs();const k=st.cat,c=D[k];$('#xt').textContent=c.n;$('#xs').textContent=`${RN()} view. ${c.s}. Snapshot ${Source.date}.`;
 if(k=='ins')return renderIns();
                            if(k==='ent'){
