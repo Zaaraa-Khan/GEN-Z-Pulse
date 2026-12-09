@@ -611,6 +611,7 @@ async function renderFashionLive() {
         Source: Google Trends RSS ·
         ${geo === 'IN' ? 'India' : 'United States'}.
       </p>`;
+    await appendFashionNews(box);
   } catch (error) {
     box.innerHTML =
       '<p class="sub">' + esc(error.message) + '</p>';
