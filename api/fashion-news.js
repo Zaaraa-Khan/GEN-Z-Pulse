@@ -1,8 +1,8 @@
 
 module.exports = async (req, res) => {
   const query = encodeURIComponent(
-    '(fashion OR beauty OR skincare OR makeup OR streetwear OR clothing) India'
-  );
+  '(fashion OR beauty OR skincare OR makeup OR streetwear OR clothing OR runway OR designer OR style) India -site:facebook.com -site:instagram.com'
+);
 
   const url =
     'https://news.google.com/rss/search?q=' +
