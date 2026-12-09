@@ -508,6 +508,10 @@ async function renderFashionLive() {
 
   function renderExplore(){renderTabs();const k=st.cat,c=D[k];$('#xt').textContent=c.n;$('#xs').textContent=`${RN()} view. ${c.s}. Snapshot ${Source.date}.`;
 if(k=='ins')return renderIns();
+                           if(k==='fash'){
+  renderFashionLive();
+  return;
+}
                            if(k==='ent'){
   $('#xs').textContent =
     'Real trending movies and TV shows from TMDB. Global daily feed.';
