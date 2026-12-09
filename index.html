@@ -434,6 +434,63 @@ function showTMDB(items) {
 /* ============ LIVE FASHION TRENDS ============ */
 
 
+async function appendFashionNews(box) {
+  try {
+    const response = await fetch('/api/fashion-news');
+
+    if (!response.ok) {
+      throw new Error('Fashion news unavailable');
+    }
+
+    const xml = await response.text();
+    const doc = new DOMParser().parseFromString(
+      xml,
+      'text/xml'
+    );
+
+    if (doc.querySelector('parsererror')) {
+      throw new Error('Invalid news feed');
+    }
+
+    const articles = [...doc.querySelectorAll('item')].slice(0, 8);
+
+    const newsHTML = articles.length
+      ? articles.map(article => {
+          const title = article.querySelector('title')?.textContent || '';
+          const link = article.querySelector('link')?.textContent || '';
+          const source = article.querySelector('source')?.textContent || 'Google News';
+          const date = article.querySelector('pubDate')?.textContent || '';
+
+          return `
+            <article class="tmdb-card">
+              <div class="tmdb-info">
+                <span class="tmdb-type">LATEST NEWS</span>
+                <h3>${esc(title)}</h3>
+                <p>${esc(source)}</p>
+                <p>${date ? esc(new Date(date).toLocaleDateString()) : ''}</p>
+                ${safeUrl(link)
+                  ? `<p><a href="${esc(safeUrl(link))}" target="_blank" rel="noopener noreferrer">Read article ↗</a></p>`
+                  : ''}
+              </div>
+            </article>
+          `;
+        }).join('')
+      : '<p class="sub">No recent fashion and beauty articles found.</p>';
+
+    box.insertAdjacentHTML('beforeend', `
+      <h2 style="margin-top:28px">Latest Fashion & Beauty News</h2>
+      <p class="sub">Recent articles from Google News. These are news updates, not search rankings.</p>
+      <div class="tmdb-grid">${newsHTML}</div>
+      <p class="src">Source: Google News RSS · India.</p>
+    `);
+
+  } catch (error) {
+    box.insertAdjacentHTML('beforeend',
+      '<p class="sub">Fashion news could not be loaded right now.</p>'
+    );
+  }
+}
+
 async function renderFashionLive() {
   const box = $('#xb');
   const geo = st.r ? 'US' : 'IN';
