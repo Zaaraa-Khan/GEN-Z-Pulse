@@ -292,7 +292,105 @@ $('#lgeo').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(
 $('#lrf').addEventListener('click',()=>Live.load());
 $('#q').addEventListener('input',()=>Live.draw());
 Live.draw();Live.load();
+/* ============ YOUTUBE LIVE FEED ============ */
 
+const YouTubeLive = {
+  geo: 'IN',
+
+  async load(geo = this.geo) {
+    this.geo = geo;
+
+    const badge = document.getElementById('ytb');
+    const status = document.getElementById('ytstatus');
+    const body = document.getElementById('ytbody');
+
+    badge.textContent = 'YOUTUBE · LOADING';
+    badge.className = 'badge off';
+    status.textContent = 'Fetching real YouTube videos…';
+    body.innerHTML = '';
+
+    try {
+      const response = await fetch('/api/youtube?geo=' + geo);
+
+      if (!response.ok) {
+        throw new Error('YouTube API returned ' + response.status);
+      }
+
+      const data = await response.json();
+
+      if (!Array.isArray(data.videos) || data.videos.length === 0) {
+        throw new Error('No videos were returned.');
+      }
+
+      badge.textContent = 'LIVE · YOUTUBE · ' + geo;
+      badge.className = 'badge ok';
+
+      const number = value =>
+        new Intl.NumberFormat('en', {
+          notation: 'compact',
+          maximumFractionDigits: 1
+        }).format(Number(value || 0));
+
+      body.innerHTML = data.videos.map(video => {
+        const title = esc(video.title || 'Untitled video');
+        const channel = esc(video.channel || 'Unknown channel');
+        const thumbnail = safeUrl(video.thumbnail);
+        const videoId = encodeURIComponent(video.id || '');
+        const date = video.publishedAt
+          ? new Date(video.publishedAt).toLocaleDateString()
+          : '';
+
+        return `
+          <a class="yt-card"
+             href="https://www.youtube.com/watch?v=${videoId}"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img src="${thumbnail}" alt="${title}" loading="lazy">
+            <div class="yt-info">
+              <h3>${title}</h3>
+              <p>${channel}</p>
+              <p>${number(video.views)} views · ${number(video.likes)} likes</p>
+              <p>${date}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      status.textContent =
+        data.videos.length + ' popular videos · Region: ' + geo;
+
+    } catch (error) {
+      badge.textContent = 'YOUTUBE · ERROR';
+      badge.className = 'badge off';
+      status.textContent = error.message;
+      body.innerHTML = '';
+    }
+  },
+
+  drawButtons() {
+    document.querySelectorAll('[data-ytgeo]').forEach(button => {
+      button.classList.toggle(
+        'on',
+        button.dataset.ytgeo === this.geo
+      );
+    });
+  }
+};
+
+document.getElementById('ytgeo').addEventListener('click', event => {
+  const button = event.target.closest('[data-ytgeo]');
+  if (!button) return;
+
+  YouTubeLive.geo = button.dataset.ytgeo;
+  YouTubeLive.drawButtons();
+  YouTubeLive.load();
+});
+
+document.getElementById('ytrf').addEventListener('click', () => {
+  YouTubeLive.load();
+});
+
+YouTubeLive.load();
 /* ============ 3D SCENE ============ */
 const cv=$('#c');let R,sc,cam,gs=[],ray=new THREE.Raycaster(),mp=new THREE.Vector2(9,9),mx=0,my=0,hov=null;
 function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.05})}
