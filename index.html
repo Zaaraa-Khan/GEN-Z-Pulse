@@ -504,8 +504,14 @@ async function renderFashionLive() {
     const matches = feed.items.filter(item => {
       const searchableText = item.title.toLowerCase();
 
-      return keywords.some(word => searchableText.includes(word));
-    });
+     return keywords.some(word => {
+  const pattern = new RegExp(
+    `\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`,
+    'i'
+  );
+  return pattern.test(searchableText);
+});
+  
 
     if (!matches.length) {
       box.innerHTML = `
