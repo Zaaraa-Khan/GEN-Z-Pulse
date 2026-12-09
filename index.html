@@ -355,6 +355,13 @@ function showTMDB(items) {
 
   function renderExplore(){renderTabs();const k=st.cat,c=D[k];$('#xt').textContent=c.n;$('#xs').textContent=`${RN()} view. ${c.s}. Snapshot ${Source.date}.`;
 if(k=='ins')return renderIns();
+                           if(k==='ent'){
+  $('#xs').textContent =
+    'Real trending movies and TV shows from TMDB. Global daily feed.';
+  H($('#mets'),'');
+  renderTMDB();
+  return;
+}
 let l=Source.get(k).map((it,j)=>({it,id:k+':'+j})).filter(x=>st.met=='All'||x.it[2]==st.met).sort((a,b)=>b.it[3+st.r]-a.it[3+st.r]);
 if(!l.length){H($('#xb'),`<p>No ${c.n} items use “${st.met}” in this demo set. Choose another measure.</p>`);return}
 let s=st.sel[k];if(!s||!l.some(x=>x.id==s))s=st.sel[k]=l[0].id;const cur=find(s);
