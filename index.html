@@ -4,7 +4,17 @@
 <meta name="claude:search" content="Gen Z Pulse is an interactive pastel 3D culture dashboard. Explore music, fashion, internet culture, lifestyle, tech and youth insights for India and worldwide, with floating 3D objects, trend charts and detail panels. Uses clearly labelled demo data. Looks like a dreamy editorial website.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
+.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.yt-card{overflow:hidden;background:rgba(255,255,255,.8);border-radius:28px 28px 28px 10px;text-decoration:none;color:var(--ink);transition:.3s}
+.yt-card:hover{transform:translateY(-6px);box-shadow:0 16px 35px rgba(120,90,200,.18)}
+.yt-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.yt-info{padding:15px}
+.yt-info h3{font:500 18px/1.25 'Fraunces',serif;margin-bottom:7px}
+.yt-info p{font-size:12px;color:var(--soft);margin-top:4px}
+.yt-status{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:820px){.yt-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.yt-grid{grid-template-columns:1fr}}
+  <style>
 :root{--cream:#fff8ee;--lav:#cdbcff;--pink:#ffc2dc;--blue:#b6dcff;--peach:#ffd9b8;--mint:#bdf0dc;--ink:#2b2442;--soft:#6b6486;--in:#ff7fb0;--wd:#7ea6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 *{box-sizing:inherit;margin:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font:400 16px/1.55 'DM Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#e9e0ff 0%,#fde3ef 38%,#dcefff 70%,#fff3e2 100%);background-attachment:fixed;overflow-x:hidden}
@@ -84,6 +94,22 @@ svg text{font:12px 'DM Sans';fill:var(--soft)}
 
 <div class="ribbon">Demo data: every number here is an illustrative index (0–100), not a real measurement and not live. <span id="rb">Live Google Trends feed: not connected yet.</span></div>
 <main>
+  <section class="wrap" id="youtube">
+<div class="glass">
+<span class="badge off" id="ytb">YOUTUBE · CONNECTING…</span>
+<h2 style="margin-top:10px">What's playing now</h2>
+<p class="sub">Regional YouTube most-popular videos. Real video statistics, not a Gen Z ranking.</p>
+<div class="tabs">
+<div class="seg" id="ytgeo">
+<button class="on" data-ytgeo="IN">India</button>
+<button data-ytgeo="US">Worldwide</button>
+</div>
+<button class="chip" id="ytrf">Refresh</button>
+</div>
+<p class="yt-status" id="ytstatus">Loading YouTube videos…</p>
+<div class="yt-grid" id="ytbody"></div>
+</div>
+</section>
 <section class="wrap" id="pulse"><div class="glass"><span class="demo">DEMO DATA</span>
 <h2 style="margin-top:10px">Current trends</h2>
 <p class="sub" id="psub"></p><div id="bubs"></div><p class="src" id="psrc"></p></div></section>
