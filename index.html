@@ -502,10 +502,7 @@ async function renderFashionLive() {
 
 
     const matches = feed.items.filter(item => {
-      const searchableText = [
-        item.title,
-        ...(item.news || []).map(n => n.title || '')
-      ].join(' ').toLowerCase();
+      const searchableText = item.title.toLowerCase();
 
       return keywords.some(word => searchableText.includes(word));
     });
