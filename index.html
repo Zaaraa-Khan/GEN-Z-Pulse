@@ -264,7 +264,96 @@ H($('#rd'),`<div class="glass"><h2 style="font-size:40px">Rising</h2><p class="s
 function renderTabs(){H($('#tabs'),K.map(k=>`<button class="chip ${st.cat==k?'on':''}" data-k="${k}">${D[k].n}</button>`).join(''));
 const ms=['All',...Object.keys(MET)];H($('#mets'),'<span class="sub" style="margin:8px 6px 0 0">Measure:</span>'+ms.map(m=>`<button class="chip ${st.met==m?'on':''}" data-m="${m}">${m}</button>`).join('')+'<span class="sub" style="margin:8px 6px 0 14px">Range:</span>'+[[8,'8 wks'],[12,'6 mo'],[18,'12 mo']].map(([n,t])=>`<button class="chip ${st.rng==n?'on':''}" data-n="${n}">${t}</button>`).join(''))}
 function avg(k,r){const a=Source.get(k);return a.reduce((s,i)=>s+i[3+r],0)/a.length}
-function renderExplore(){renderTabs();const k=st.cat,c=D[k];$('#xt').textContent=c.n;$('#xs').textContent=`${RN()} view. ${c.s}. Snapshot ${Source.date}.`;
+
+/* ============ TMDB ENTERTAINMENT ============ */
+
+let tmdbCache = null;
+let tmdbLoading = false;
+
+function tmdbEsc(value) {
+  return String(value || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+async function renderTMDB() {
+  const box = document.getElementById('xb');
+
+  if (tmdbCache) {
+    showTMDB(tmdbCache);
+    return;
+  }
+
+  if (tmdbLoading) return;
+  tmdbLoading = true;
+
+  box.innerHTML = '<p class="sub">Loading real trending entertainment…</p>';
+
+  try {
+    const response = await fetch('/api/tmdb');
+
+    if (!response.ok) {
+      throw new Error('TMDB request failed: ' + response.status);
+    }
+
+    const data = await response.json();
+    tmdbCache = data.results || [];
+
+    showTMDB(tmdbCache);
+
+  } catch (error) {
+    box.innerHTML =
+      '<p class="sub">Unable to load entertainment data: ' +
+      tmdbEsc(error.message) + '</p>';
+  } finally {
+    tmdbLoading = false;
+  }
+}
+
+function showTMDB(items) {
+  const box = document.getElementById('xb');
+
+  if (!items.length) {
+    box.innerHTML = '<p>No trending titles are available right now.</p>';
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="tmdb-grid">
+      ${items.map(item => {
+        const poster = /^https:\/\/image\.tmdb\.org\//.test(item.poster || '')
+          ? item.poster
+          : '';
+
+        const title = tmdbEsc(item.title);
+        const type = item.mediaType === 'tv' ? 'TV SERIES' : 'MOVIE';
+        const rating = Number(item.rating || 0).toFixed(1);
+
+        return `
+          <article class="tmdb-card">
+            ${poster
+              ? `<img src="${poster}" alt="${title}" loading="lazy">`
+              : '<div class="tmdb-no-poster">Poster unavailable</div>'}
+            <div class="tmdb-info">
+              <span class="tmdb-type">${type}</span>
+              <h3>${title}</h3>
+              <p>★ ${rating} / 10</p>
+              <p>${tmdbEsc(item.releaseDate || 'Release date unavailable')}</p>
+              <p class="tmdb-overview">${tmdbEsc(item.overview)}</p>
+            </div>
+          </article>
+        `;
+      }).join('')}
+    </div>
+    <p class="src">Source: The Movie Database (TMDB) · Daily trending titles · Global feed.</p>
+  `;
+}
+
+  function renderExplore(){renderTabs();const k=st.cat,c=D[k];$('#xt').textContent=c.n;$('#xs').textContent=`${RN()} view. ${c.s}. Snapshot ${Source.date}.`;
 if(k=='ins')return renderIns();
 let l=Source.get(k).map((it,j)=>({it,id:k+':'+j})).filter(x=>st.met=='All'||x.it[2]==st.met).sort((a,b)=>b.it[3+st.r]-a.it[3+st.r]);
 if(!l.length){H($('#xb'),`<p>No ${c.n} items use “${st.met}” in this demo set. Choose another measure.</p>`);return}
