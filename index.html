@@ -452,8 +452,22 @@ async function appendFashionNews(box) {
       throw new Error('Invalid news feed');
     }
 
-    const articles = [...doc.querySelectorAll('item')].slice(0, 8);
+    const articles = [...doc.querySelectorAll('item')]
+  .filter(article => {
+    const title = article.querySelector('title')?.textContent || '';
+    const link = article.querySelector('link')?.textContent || '';
+    const source = article.querySelector('source')?.textContent || '';
 
+    const text = (title + ' ' + source + ' ' + link).toLowerCase();
+
+    return !(
+      text.includes('facebook') ||
+      text.includes('instagram') ||
+      text.includes('tiktok') ||
+      text.includes('pinterest')
+    );
+  })
+  .slice(0, 8);
     const newsHTML = articles.length
       ? articles.map(article => {
           const title = article.querySelector('title')?.textContent || '';
