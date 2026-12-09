@@ -460,12 +460,13 @@ async function appendFashionNews(box) {
 
     const text = (title + ' ' + source + ' ' + link).toLowerCase();
 
-    return !(
-      text.includes('facebook') ||
-      text.includes('instagram') ||
-      text.includes('tiktok') ||
-      text.includes('pinterest')
-    );
+    const relevant =
+  /fashion|beauty|skincare|makeup|style|designer|couture|runway|clothing|streetwear|saree|lehenga|cosmetic|perfume|jewellery|jewelry|vogue|apparel|textile|adidas|nike/i.test(text);
+
+const unwanted =
+  /facebook|instagram|tiktok|pinterest|pharma|drug reimbursement|investment pledge|stock market/i.test(text);
+
+return relevant && !unwanted;
   })
   .slice(0, 8);
     const newsHTML = articles.length
